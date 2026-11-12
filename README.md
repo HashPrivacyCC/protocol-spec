@@ -36,7 +36,7 @@ Each document starts with a plain "In short" block, then explains the topic, the
 | [Glossary](docs/glossary.md) | Terms used in the spec |
 | [FAQ](docs/faq.md) | Common questions |
 
-Open design questions are worked through in the [research notes](research/README.md): stake and slashing, consensus and finality, the proof system, connection verification, and fees.
+Open design questions are worked through in the [research notes](research/README.md): stake and slashing, consensus and finality, the proof system, connection verification, fees, and association sets.
 
 Suggested reading order: Overview, Architecture, then the pillar you care about, then Security and trust and the Threat model.
 
@@ -52,6 +52,8 @@ Suggested reading order: Overview, Architecture, then the pillar you care about,
 | A reviewer looking for mistakes | [01 Architecture](docs/01-architecture.md) | [Research notes](research/README.md) and [open MIPs](https://github.com/MurkPrivacy/mips) |
 
 The Monero swap timelock calculator and state machine live in [xmr-swap-model](https://github.com/MurkPrivacy/xmr-swap-model).
+
+Concrete changes to the design are proposed in the [MIPs repository](https://github.com/MurkPrivacy/mips): [MIP-2](https://github.com/MurkPrivacy/mips/blob/main/mips/mip-0002.md) on scoped view keys, [MIP-4](https://github.com/MurkPrivacy/mips/blob/main/mips/mip-0004.md) on shielded fee payment and [MIP-6](https://github.com/MurkPrivacy/mips/blob/main/mips/mip-0006.md) on association sets are examples. All are Drafts.
 
 See the [changelog](CHANGELOG.md) for release history.
 
