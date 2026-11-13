@@ -71,6 +71,9 @@ Privacy of contents does not depend on validator honesty, but safety does. A dis
 **Can anyone see who paid the fee on a private transfer?**
 Not in the proposed design. The fee would be paid from the sender's shielded balance inside the same proof, so there is no public fee payer, and the fee would reveal only a coarse shape class. This is a Draft proposal, not a decision. See [12](12-fees.md) and [MIP-4](https://github.com/MurkPrivacy/mips/blob/main/mips/mip-0004.md).
 
+**What is a view key, and can it spend?**
+A view key is a read-only key that lets a chosen person see a scoped part of your history. It cannot spend, move or change anything. You can stop using one by rotating the keys it was derived from. See [08](08-proofs-and-view-keys.md) and [MIP-2](https://github.com/MurkPrivacy/mips/blob/main/mips/mip-0002.md).
+
 **Is this for hiding illegal activity?**
 No. The goal is ordinary financial privacy with the option of scoped disclosure. Private, not shady.
 
