@@ -26,6 +26,7 @@ Thanks for reading the spec closely. Murk Privacy is at the spec stage, so caref
 - **Unspecified means unspecified.** If something is undecided, write "to be specified" and add it to Open questions.
 - **Name things consistently.** Use the terms in the [glossary](docs/glossary.md). The project name is written "Murk Privacy".
 - **Punctuation.** Use commas, colons and periods. Do not use em dashes.
+- **Cross references.** Link to a document by its number, for example [03](docs/03-accounts-and-private-transfers.md), and keep the link relative so it works on every branch.
 - **Diagrams.** Mermaid for inline diagrams. Quote any label that contains parentheses or punctuation. Static diagrams go in `diagrams/` as SVG.
 - **Interfaces.** Pseudocode and TypeScript-style interfaces are marked "draft" and are descriptive, not normative, until the spec says otherwise.
 - **Keywords.** Where normative language is needed, use MUST, SHOULD and MAY in capitals with their usual meaning.
