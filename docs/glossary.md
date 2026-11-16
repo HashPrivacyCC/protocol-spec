@@ -78,6 +78,8 @@ Plain definitions of terms used in the spec, in alphabetical order.
 
 **Merkle tree.** A tree of hashes that lets the network prove a commitment is included while storing only a short root.
 
+**Metadata.** Information about a transaction other than its contents, such as timing, size and the network address it was sent from. Metadata can leak even when contents are hidden. See [14](14-threat-model.md).
+
 **Monero.** A privacy-focused network with no smart contracts. It connects to Murk Privacy through atomic swaps instead of a connection contract. See [11](11-connection-monero.md).
 
 **Note.** A private unit of value held by an account.
