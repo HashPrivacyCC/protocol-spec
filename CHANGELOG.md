@@ -37,6 +37,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Note in [13](docs/13-roadmap.md) that Draft MIPs are not on the roadmap until accepted.
 - FAQ entry on who can see the fee payer, pointing to MIP-4.
 - README mention of association sets among the research topics, and a pointer to the MIPs repository.
+- FAQ entry on view keys and glossary entry for metadata.
+- Cross reference rule in the style guide.
 
 ## [0.2.0] - 2026-10-21
 
