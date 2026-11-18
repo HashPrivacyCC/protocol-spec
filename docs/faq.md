@@ -74,6 +74,9 @@ Not in the proposed design. The fee would be paid from the sender's shielded bal
 **What is a view key, and can it spend?**
 A view key is a read-only key that lets a chosen person see a scoped part of your history. It cannot spend, move or change anything. You can stop using one by rotating the keys it was derived from. See [08](08-proofs-and-view-keys.md) and [MIP-2](https://github.com/MurkPrivacy/mips/blob/main/mips/mip-0002.md).
 
+**What is an anonymity set?**
+The group of accounts or deposits you could plausibly be among. The larger it is, the less an observer learns from any single action. Early on it is small, which is one of the risks listed in [09](09-security-and-trust.md).
+
 **Is this for hiding illegal activity?**
 No. The goal is ordinary financial privacy with the option of scoped disclosure. Private, not shady.
 
