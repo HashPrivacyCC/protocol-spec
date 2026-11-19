@@ -77,6 +77,9 @@ A view key is a read-only key that lets a chosen person see a scoped part of you
 **What is an anonymity set?**
 The group of accounts or deposits you could plausibly be among. The larger it is, the less an observer learns from any single action. Early on it is small, which is one of the risks listed in [09](09-security-and-trust.md).
 
+**How is this different from a mixer?**
+A mixer is a tool you opt into, and it mixes only the deposits that other people put into it. Here privacy is a property of the protocol, so every account is shielded by default and the anonymity set is everyone using it. Scoped disclosure through view keys is built in, which a mixer does not offer. See [03](03-accounts-and-private-transfers.md) and [08](08-proofs-and-view-keys.md).
+
 **Is this for hiding illegal activity?**
 No. The goal is ordinary financial privacy with the option of scoped disclosure. Private, not shady.
 
