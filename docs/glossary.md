@@ -76,6 +76,8 @@ Plain definitions of terms used in the spec, in alphabetical order.
 
 **Memo.** A short private message attached to a payment, encrypted to the receiver only. See [04](04-private-payments.md).
 
+**Leaf.** An entry at the bottom of a Merkle tree. In the note tree, each leaf is a note commitment. See [03](03-accounts-and-private-transfers.md).
+
 **Merkle tree.** A tree of hashes that lets the network prove a commitment is included while storing only a short root.
 
 **Metadata.** Information about a transaction other than its contents, such as timing, size and the network address it was sent from. Metadata can leak even when contents are hidden. See [14](14-threat-model.md).
