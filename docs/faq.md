@@ -80,6 +80,9 @@ The group of accounts or deposits you could plausibly be among. The larger it is
 **How is this different from a mixer?**
 A mixer is a tool you opt into, and it mixes only the deposits that other people put into it. Here privacy is a property of the protocol, so every account is shielded by default and the anonymity set is everyone using it. Scoped disclosure through view keys is built in, which a mixer does not offer. See [03](03-accounts-and-private-transfers.md) and [08](08-proofs-and-view-keys.md).
 
+**What is a shape class?**
+A coarse bucket for the size and kind of a transaction. Padding a transaction up to its class means an observer learns only the class and not the exact size. See [14](14-threat-model.md) and [MIP-4](https://github.com/MurkPrivacy/mips/blob/main/mips/mip-0004.md).
+
 **Is this for hiding illegal activity?**
 No. The goal is ordinary financial privacy with the option of scoped disclosure. Private, not shady.
 
