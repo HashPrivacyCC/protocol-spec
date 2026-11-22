@@ -39,6 +39,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - README mention of association sets among the research topics, and a pointer to the MIPs repository.
 - FAQ entry on view keys and glossary entry for metadata.
 - Cross reference rule in the style guide.
+- FAQ entries on the anonymity set, mixers and shape classes. Glossary entry for leaf.
 
 ## [0.2.0] - 2026-10-21
 
