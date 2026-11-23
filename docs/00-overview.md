@@ -4,40 +4,39 @@
 
 ## In short
 
-Murk Privacy is the privacy Layer 0: its own network, run by its own validators, where accounts, payments, swaps, assets and apps are private by default. It connects to Ethereum, Base, Robinhood Chain and Monero. You go in public, and you come out private.
+Murk Privacy is the privacy layer of Elysium, the Kinetiq L2 for the Hyperliquid ecosystem. It is a protocol on Elysium where accounts, payments, swaps, assets and apps are private by default. Elysium settles to HyperEVM and uses HYPE for gas. Murk Privacy connects to HyperEVM, Hyperliquid and Monero. You go in public, and you come out private.
 
-![Layered diagram of Murk Privacy, the privacy Layer 0](../diagrams/hub.svg)
+![Layered diagram of Murk Privacy, the privacy layer of Elysium](../diagrams/hub.svg)
 
 ## The problem
 
 - Public chains publish everything. Every balance, salary, trade and counterparty is visible forever.
 - That blocks real finance. Businesses cannot pay suppliers in public, traders get front-run and copied, and people get tracked.
-- Privacy today is bolted on: mixers, isolated privacy coins and separate apps. Monero is private but cut off from the Ethereum world.
+- Privacy today is bolted on: mixers, isolated privacy coins and separate apps. Monero is private but cut off from the Hyperliquid world.
 
 ## The idea
 
-Make privacy a property of the base layer instead of an add-on. Murk Privacy is a network of its own, and other chains plug into it. Every account is a shielded account by default. The position is the same as a payments-focused base layer for finance, with privacy as the default.
+Make privacy a property of the protocol instead of an add-on. Murk Privacy is a protocol whose contracts on Elysium verify proofs, so every account is a shielded account by default. It does not run a separate network or a validator set of its own. Elysium orders and settles its updates, and Elysium settles to HyperEVM.
 
 ## The whole system on one page
 
 ```mermaid
 flowchart LR
-    ETH["Ethereum"] <--> HC(("Murk Privacy<br/>Layer 0"))
-    BASE["Base"] <--> HC
-    RH["Robinhood Chain"] <--> HC
-    XMR["Monero"] <--> HC
-    VAL["Validator set<br/>(stakes ETH)"] --- HC
+    EL(("Murk Privacy<br/>on Elysium")) <--> HE["HyperEVM"]
+    EL <--> HL["Hyperliquid"]
+    EL <--> XMR["Monero"]
+    HE --- SET["Elysium settles<br/>to HyperEVM"]
 ```
 
 1. **Private accounts.** Balances and history are hidden by default. One account holds any connected asset.
-2. **Private payments.** Private transfers of ETH and stablecoins, payment links, batch payouts and merchant checkout. See [04](04-private-payments.md).
+2. **Private payments.** Private transfers of HYPE and stablecoins, payment links, batch payouts and merchant checkout. See [04](04-private-payments.md).
 3. **Private swaps.** A native exchange layer where trades, sizes and wallets are not visible. See [05](05-private-swaps.md).
 4. **Private assets.** Issue and hold tokenized assets with private balances. See [06](06-private-assets.md).
 5. **Private apps.** Contracts whose inputs and state stay hidden. See [07](07-private-apps.md).
 6. **Proofs, not exposure.** View keys and credentials for audits and taxes. See [08](08-proofs-and-view-keys.md).
-7. **Connected to everything.** See [10](10-connections.md) and [11](11-connection-monero.md).
+7. **Connected.** HyperEVM and Hyperliquid through private doors, Monero through atomic swaps. See [10](10-connections.md) and [11](11-connection-monero.md).
 
-Murk Privacy is not a bridge. It is a network of its own. The connections to other networks are doors into and out of it.
+Murk Privacy is not a bridge. It is a protocol with its own accounts and private execution. The connections to other networks are doors into and out of it.
 
 ## Who it is for
 
@@ -45,16 +44,16 @@ Murk Privacy is not a bridge. It is a network of its own. The connections to oth
 - **Traders:** trade without being front-run or copied.
 - **Businesses and fintechs:** pay suppliers and staff, run treasury and accept payments without publishing finances, while staying provable to auditors.
 - **Builders:** build private apps without inventing cryptography.
-- **Monero holders:** reach the Ethereum world without an exchange.
+- **Monero holders:** reach the Hyperliquid world without an exchange.
 
 ## What this spec does not claim
 
-No performance figures, no fee amounts, no dates. Technical claims are designs until built and audited. Fees are paid in ETH. No token is required to use the network.
+No performance figures, no fee amounts, no dates. Technical claims are designs until built and audited. Fees are paid in HYPE, the gas asset of Elysium. There is no native token and no tokenomics.
 
 ## Technical details
 
-- Network design: [01](01-architecture.md).
-- Validators and staking: [02](02-validators-and-staking.md).
+- Protocol design: [01](01-architecture.md).
+- Settlement and verification on Elysium: [02](02-settlement-and-verification.md).
 - Privacy primitives: [03](03-accounts-and-private-transfers.md).
 - Trust assumptions: [09](09-security-and-trust.md).
 

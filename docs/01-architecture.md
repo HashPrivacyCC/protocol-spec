@@ -4,25 +4,26 @@
 
 ## In short
 
-Murk Privacy is a network of validators. Each account keeps its own chain of state updates, so unrelated payments settle in parallel. Account contents are encrypted commitments. Validators check zero-knowledge proofs that every update is valid, and never see amounts or parties. Other networks connect through doors verified by the same validator set.
+Murk Privacy is a protocol on Elysium. Each account keeps its own chain of state updates, so unrelated payments settle in parallel. Account contents are encrypted commitments. Contracts on Elysium verify zero-knowledge proofs that every update is valid, and never see amounts or parties. Elysium settles to HyperEVM, and other networks connect through doors that Elysium settles.
 
 ## Components
 
 ```mermaid
 flowchart TD
     W["Wallet / app<br/>(builds proofs locally)"] --> A["Account chains<br/>(encrypted commitments)"]
-    A --> V["Validator set<br/>(verifies proofs, orders, finalizes)"]
-    V --> S["Shielded state<br/>(commitments + nullifiers)"]
-    V --> C["Connections<br/>Ethereum, Base, Robinhood Chain, Monero"]
+    A --> C["Murk Privacy contracts on Elysium<br/>(verify proofs, check nullifiers)"]
+    C --> S["Shielded state<br/>(commitments + nullifiers)"]
+    C --> E["Elysium<br/>(orders and settles to HyperEVM)"]
+    C --> D["Connections<br/>HyperEVM, Hyperliquid, Monero"]
 ```
 
-### Own validator network
+### Built on Elysium
 
-An independent validator set runs the network. Validators stake ETH. Details in [02](02-validators-and-staking.md).
+Elysium is the Kinetiq L2 for the Hyperliquid ecosystem. It orders transactions, settles to HyperEVM and uses HYPE for gas. Murk Privacy does not run its own validator set, its own consensus or its own staking. It inherits ordering and settlement from Elysium. Details in [02](02-settlement-and-verification.md).
 
-### Consensus
+### Settlement and finality
 
-A Byzantine fault tolerant protocol, with fast deterministic finality as a design target. Deterministic means a finalized update is final, not probabilistic. The protocol itself is to be specified. The aim is to settle in moments and support payment-scale throughput. No figures are promised.
+An update is final once Elysium has settled it to HyperEVM. Settlement is designed to be fast and deterministic, which means a settled update is final and not probabilistic. The settlement scheme belongs to Elysium. The aim is private payments that settle in moments. No figures are promised.
 
 ### Account chains
 
@@ -30,11 +31,11 @@ Each account has its own sequence of state updates, linked in order. Updates fro
 
 ### Shielded state
 
-Value is held as private notes. The network stores commitments and spent nullifiers, never the notes themselves. See [03](03-accounts-and-private-transfers.md).
+Value is held as private notes. The contracts store commitments and spent nullifiers, never the notes themselves. See [03](03-accounts-and-private-transfers.md).
 
-### Proof verification by validators
+### Proof verification by contracts
 
-A user's wallet produces the proof. Validators verify it. A valid proof means: the sender owns the inputs, the totals balance, nothing is spent twice. Validators learn nothing about amounts or parties beyond what the proof makes public.
+A user's wallet produces the proof. A Murk Privacy contract on Elysium verifies it. A valid proof means: the sender owns the inputs, the totals balance, nothing is spent twice. The contracts learn nothing about amounts or parties beyond what the proof makes public.
 
 ### Data availability
 
@@ -42,34 +43,34 @@ Where encrypted note payloads and account updates are stored, and who must keep 
 
 ### Connections
 
-Ethereum, Base and Robinhood Chain connect through connection contracts that the validator set verifies, plus a liquidity network for fast transfers. Monero connects through native atomic swaps. See [10](10-connections.md) and [11](11-connection-monero.md).
+HyperEVM and Hyperliquid connect through private doors that Elysium settles, plus a liquidity network for fast transfers. Monero connects through native atomic swaps. See [10](10-connections.md) and [11](11-connection-monero.md).
 
 ## How a private payment moves
 
 ```mermaid
 sequenceDiagram
     participant S as Sender wallet
-    participant V as Validators
+    participant C as Contracts on Elysium
     participant R as Receiver wallet
     S->>S: Build update and proof locally
-    S->>V: Submit encrypted update and proof
-    V->>V: Verify proof, check nullifiers
-    V-->>S: Finalized
-    R->>V: Scan for new payloads
+    S->>C: Submit encrypted update and proof
+    C->>C: Verify proof, check nullifiers
+    C-->>S: Accepted, settled by Elysium
+    R->>C: Scan for new payloads
     R->>R: Decrypt notes meant for me
 ```
 
 ## Technical details
 
-- **Finality.** An update is final when a supermajority of staked validators signs it. The threshold and weighting are to be specified.
-- **Ordering.** Per-account order is a hash-linked sequence. Cross-account order is set by validators. The exact data structure is to be specified.
+- **Finality.** An update is final when Elysium has settled it to HyperEVM. Murk Privacy adds no finality rule of its own.
+- **Ordering.** Per-account order is a hash-linked sequence. Cross-account order is set by Elysium ordering. The exact data structure is to be specified.
 - **State growth.** Commitments append to a tree and nullifiers to a set. Pruning and archival roles are to be specified.
 - **Client work.** Proof generation happens on the user's device. Proof size and cost depend on the proof system, which is to be specified.
 
 ## Open questions
 
-- Consensus protocol choice and validator set size.
-- Data availability design: validator storage, dedicated storage nodes, or another scheme.
+- Which verifier contract design keeps proof checking cheap in HYPE gas.
+- Data availability design: Elysium data, dedicated storage nodes, or another scheme.
 - How cross-account operations such as swaps are ordered without leaking order flow.
-- How light clients verify finality.
-- Upgrade process for the protocol.
+- How light clients check that an update has settled.
+- Upgrade process for the contracts.
