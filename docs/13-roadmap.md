@@ -4,27 +4,27 @@
 
 ## In short
 
-Murk Privacy is at phase 0. The work moves from spec, to a devnet, to a public testnet, to audits, to mainnet, and then to the later connections and modules. No dates are given because dates would be guesses.
+Murk Privacy is at phase 0. The work moves from spec, to private accounts and payments on Elysium, to swaps and doors, to audits, to mainnet, and then to the later connections and modules. No dates are given because dates would be guesses.
 
 ## Phases
 
 ```mermaid
 flowchart LR
-    P0["0 Spec, website, community"] --> P1["1 Devnet"]
-    P1 --> P2["2 Public testnet"]
-    P2 --> P3["3 Audits and validators"]
+    P0["0 Spec, website, community"] --> P1["1 Accounts and payments"]
+    P1 --> P2["2 Swaps and doors"]
+    P2 --> P3["3 Audits"]
     P3 --> P4["4 Mainnet"]
-    P4 --> P5["5 Later connections and modules"]
+    P4 --> P5["5 More doors, more assets"]
 ```
 
 | Phase | Contents |
 | --- | --- |
 | 0. Spec, website, community | This specification, the website and open discussion. Now. |
-| 1. Devnet | Private accounts and payments, validator client. |
-| 2. Public testnet | Private swaps, Base and Ethereum connections, SDK preview. |
-| 3. Audits and validator onboarding | Independent audits. Onboarding of the first validator set. |
-| 4. Mainnet | Accounts, payments, swaps, Base and Ethereum connections. |
-| 5. Later | Robinhood Chain, Monero swaps, private assets and apps. |
+| 1. Private accounts and payments | Shielded accounts and private transfers, live on Elysium. |
+| 2. Private swaps and doors | Private swaps, the HyperEVM and Hyperliquid doors, SDK preview. |
+| 3. Audits | Independent review of the proof system and the contracts. |
+| 4. Mainnet | Accounts, payments, swaps, and the HyperEVM and Hyperliquid doors. |
+| 5. More doors, more assets | Monero swaps, private assets and private apps. |
 
 ## Reading the roadmap honestly
 
@@ -38,6 +38,6 @@ Each phase maps to documents in this spec: accounts and payments ([03](03-accoun
 
 ## Open questions
 
-- Exact scope of the devnet and what makes a phase complete.
-- Validator onboarding process and early set composition.
+- Exact scope of the first Elysium release and what makes a phase complete.
+- How the Murk Privacy contracts are deployed and upgraded on Elysium.
 - Whether any module moves earlier or later based on audit findings.
