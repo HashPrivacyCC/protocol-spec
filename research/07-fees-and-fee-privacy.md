@@ -4,7 +4,7 @@
 
 ## In short
 
-Fees on Murk Privacy are paid in ETH. The hard part is not the currency, it is that a fee is usually paid by someone, and that someone is visible. This note compares fee payment patterns from existing systems, looks at what an observer can learn from fee fields, and proposes that a private account pays a fixed, shape-based fee directly from its shielded balance inside the proof.
+Fees on Murk Privacy are paid in HYPE. The hard part is not the currency, it is that a fee is usually paid by someone, and that someone is visible. This note compares fee payment patterns from existing systems, looks at what an observer can learn from fee fields, and proposes that a private account pays a fixed, shape-based fee directly from its shielded balance inside the proof.
 
 ## Context
 
@@ -44,7 +44,7 @@ The fee is paid from the shielded balance as part of the same proof. Zcash does 
 Existing designs give three useful ideas.
 
 - Separate markets for separate resources. Ethereum already split execution gas from blob data after EIP-4844, with an independent price for each. Multidimensional fee markets are discussed for the same reason: one scarce resource should not drive the price of another.
-- Prices set by the validator set. Sui validators declare a gas price and an epoch reference price comes out of the weighted quotes (approximate, from Sui documentation). Epoch-level prices stay stable for users.
+- Prices set per epoch. Sui validators declare a gas price and an epoch reference price comes out of the weighted quotes (approximate, from Sui documentation). Epoch-level prices stay stable for users. Here the base price would follow the gas price of Elysium, paid in HYPE.
 - Cost-derived prices. Proof verification cost depends on circuit shape and is known in advance. Data cost depends on bytes stored. Connection cost depends on gas on the other network, which moves and needs a price feed or an estimate refreshed per epoch.
 
 ## Tradeoffs
@@ -56,13 +56,13 @@ Existing designs give three useful ideas.
 | C. Paymaster | Partly | No | Yes, paymaster | Medium |
 | D. In-proof, fixed by shape | Yes | Reduced to shape class | No | Strong, fee is spent from a real note |
 
-Option D has the strongest abuse story, because spam costs real ETH from a real note and the fee is checked by the same proof as everything else. Its cost is that every user needs a shielded ETH balance to pay. Someone who holds only a stablecoin cannot pay until they get some ETH, or a sponsor covers them.
+Option D has the strongest abuse story, because spam costs real HYPE from a real note and the fee is checked by the same proof as everything else. Its cost is that every user needs a shielded HYPE balance to pay. Someone who holds only a stablecoin cannot pay until they get some HYPE, or a sponsor covers them.
 
 ## Recommendation (proposed, not final)
 
-1. Pay fees from the shielded balance, in ETH, inside the transfer proof (option D).
+1. Pay fees from the shielded balance, in HYPE, inside the transfer proof (option D).
 2. Make the fee a function of transaction shape and epoch only. No tip, no overpay. The fee field then reveals the shape class and nothing else. Pad shapes and encrypted payloads to a small set of standard sizes so the shape class is also coarse.
-3. Collect fees into a per-epoch fee pool and pay validators from it, so rewards are not tied to a single transaction's proposer.
+3. Collect fees into a per-epoch fee pool and pay operators from it, so rewards are not tied to a single transaction's proposer.
 4. Let sponsored fees work through blind, rate-limited fee credits that an app or merchant issues and that a wallet redeems, instead of a paymaster that sees each user. Anonymous credential schemes such as blind tokens are the starting point. To be specified.
 5. Price connection and fast transfer components separately, since they pay costs outside the network and appear anyway at the contract on the connected network.
 
@@ -72,10 +72,10 @@ The concrete mechanism is written up in MIP-4.
 
 - Congestion pricing without tips: a per-epoch price adjusted by load, or a lottery or queue.
 - Whether any fee field can be hidden entirely, using a committed fee checked against a range.
-- How a new user receives their first ETH note without a public payer, for example a connection deposit that carries a fee allowance.
-- Data availability pricing when storage nodes are separate from validators.
+- How a new user receives their first HYPE note without a public payer, for example a connection deposit that carries a fee allowance.
+- Data availability pricing when storage nodes are separate from Elysium.
 - Abuse resistance of sponsored credits and how a sponsor learns nothing about redeemers.
-- Whether the fee asset should ever be anything other than ETH.
+- Whether the fee asset should ever be anything other than HYPE.
 
 ## References
 

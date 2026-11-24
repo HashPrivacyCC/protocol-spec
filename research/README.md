@@ -10,11 +10,11 @@ The spec leaves several design questions open and tracks them as research issues
 
 | Note | Question | Issue | Related spec |
 | --- | --- | --- | --- |
-| [01 Stake and slashing](01-stake-and-slashing.md) | Native or restaked ETH, and which faults are slashable | [#1](https://github.com/MurkPrivacy/protocol-spec/issues/1) | [02](../docs/02-validators-and-staking.md), [09](../docs/09-security-and-trust.md) |
-| [02 Consensus and finality](02-consensus-and-finality.md) | Which BFT design fits account chains and shielded state | [#2](https://github.com/MurkPrivacy/protocol-spec/issues/2) | [01](../docs/01-architecture.md) |
+| [01 Operator bonds and faults](01-operator-bonds-and-faults.md) | Whether operators post a HYPE bond, and which faults cost it | [#1](https://github.com/MurkPrivacy/protocol-spec/issues/1) | [02](../docs/02-settlement-and-verification.md), [09](../docs/09-security-and-trust.md) |
+| [02 Ordering and finality](02-ordering-and-finality.md) | How Elysium ordering and settlement fit account chains and shielded state | [#2](https://github.com/MurkPrivacy/protocol-spec/issues/2) | [01](../docs/01-architecture.md) |
 | [03 Proof system](03-proof-system.md) | Proof system, setup model, prover cost on consumer devices | [#3](https://github.com/MurkPrivacy/protocol-spec/issues/3) | [03](../docs/03-accounts-and-private-transfers.md), [08](../docs/08-proofs-and-view-keys.md) |
-| [06 Connection verification](06-connection-verification.md) | How validators verify events on Ethereum, Base and Robinhood Chain | [#6](https://github.com/MurkPrivacy/protocol-spec/issues/6) | [10](../docs/10-connections.md) |
-| [07 Fees and fee privacy](07-fees-and-fee-privacy.md) | ETH fee model and paying fees without a public payer | [#7](https://github.com/MurkPrivacy/protocol-spec/issues/7) | [12](../docs/12-fees.md) |
+| [06 Connection verification](06-connection-verification.md) | How doors verify events on HyperEVM and Hyperliquid | [#6](https://github.com/MurkPrivacy/protocol-spec/issues/6) | [10](../docs/10-connections.md) |
+| [07 Fees and fee privacy](07-fees-and-fee-privacy.md) | HYPE fee model and paying fees without a public payer | [#7](https://github.com/MurkPrivacy/protocol-spec/issues/7) | [12](../docs/12-fees.md) |
 | [08 Association sets](08-association-sets.md) | How a withdrawal shows its deposit is in a vouched-for set without revealing which one | [MIP-6](https://github.com/MurkPrivacy/mips/blob/main/mips/mip-0006.md) | [03](../docs/03-accounts-and-private-transfers.md), [08](../docs/08-proofs-and-view-keys.md) |
 
 Numbers 04 and 05 are unused. They were never assigned to a research note.

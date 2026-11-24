@@ -4,7 +4,7 @@
 
 ## In short
 
-The transfer proof is built on the user's device and checked by every validator. The choice of proof system decides whether a trusted setup is needed, how big proofs are, what validators pay to verify, and whether a phone can prove in reasonable time. This note compares Groth16, PLONK-style systems, Halo 2 and hash-based STARKs against the transfer circuit in [03](../docs/03-accounts-and-private-transfers.md), and proposes a measurement plan before a final choice.
+The transfer proof is built on the user's device and checked by a verifier contract on Elysium. The choice of proof system decides whether a trusted setup is needed, how big proofs are, what the verifier costs in HYPE gas, and whether a phone can prove in reasonable time. This note compares Groth16, PLONK-style systems, Halo 2 and hash-based STARKs against the transfer circuit in [03](../docs/03-accounts-and-private-transfers.md), and proposes a measurement plan before a final choice.
 
 ## Context
 
@@ -48,7 +48,7 @@ Hashing inside the circuit dominates cost, so the tree hash must be circuit frie
 
 ## Soundness is the silent risk
 
-A soundness bug in a shielded pool does not announce itself. Zcash disclosed in 2019 that a flaw in the proving system of the original Sprout design could have allowed undetectable counterfeiting. It was found and fixed before any known abuse. The lesson for Murk Privacy is design level: independent circuit reviews, a formal specification of the statement, and a pool-wide balance check that exposes impossible inflation at the edges (the connection contracts know the total deposited), as Zcash's turnstile does.
+A soundness bug in a shielded pool does not announce itself. Zcash disclosed in 2019 that a flaw in the proving system of the original Sprout design could have allowed undetectable counterfeiting. It was found and fixed before any known abuse. The lesson for Murk Privacy is design level: independent circuit reviews, a formal specification of the statement, and a pool-wide balance check that exposes impossible inflation at the edges (the door contracts know the total deposited), as Zcash's turnstile does.
 
 ## Prover cost on consumer devices
 
@@ -56,12 +56,12 @@ No benchmark in this repository exists yet and none is claimed. What can be said
 
 ## Recommendation (proposed, not final)
 
-Prefer a system with no per-circuit trusted setup. Build one reference transfer circuit, fixed to a 2-input, 2-output shape (a shape used by several existing pools), in two stacks: Halo 2 or a similar transparent PlonKish system, and Groth16 as the speed baseline. Measure proving time, peak memory and proof size on a defined list of low-end phones and browsers, and verifier throughput on validator hardware. Choose transparent unless the phone numbers are unacceptable, in which case consider a universal setup with a public ceremony. Pair the choice with Poseidon2 or another reviewed circuit-friendly hash, and commission independent circuit review before the public testnet.
+Prefer a system with no per-circuit trusted setup. Build one reference transfer circuit, fixed to a 2-input, 2-output shape (a shape used by several existing pools), in two stacks: Halo 2 or a similar transparent PlonKish system, and Groth16 as the speed baseline. Measure proving time, peak memory and proof size on a defined list of low-end phones and browsers, and verification gas cost on Elysium. Choose transparent unless the phone numbers are unacceptable, in which case consider a universal setup with a public ceremony. Pair the choice with Poseidon2 or another reviewed circuit-friendly hash, and commission independent circuit review before the public testnet.
 
 ## Open questions
 
 - The device list and pass criteria for the measurement, to be agreed before anyone runs it.
-- Whether validators aggregate proofs per block with recursion.
+- Whether proofs are aggregated per batch with recursion.
 - One shared circuit family for payments, swaps, assets and apps, or per-module circuits.
 - Post-quantum posture: accept the risk now and plan migration, or pay for it from the start.
 - Tree depth and root history length ([03](../docs/03-accounts-and-private-transfers.md)).
