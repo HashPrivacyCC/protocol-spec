@@ -23,7 +23,7 @@ The proof shows the rule was met without revealing who the parties are or how mu
 ```mermaid
 flowchart LR
     I["Issuer defines asset and rules"] --> H1["Holder A"]
-    H1 -->|"proof: rules satisfied"| V["Validators verify"]
+    H1 -->|"proof: rules satisfied"| V["Contracts verify"]
     V --> H2["Holder B"]
     H2 -.->|"credential from issuer or verifier"| H1
 ```
@@ -31,7 +31,7 @@ flowchart LR
 ## Examples
 
 - **Stablecoins.** Private balances and payments of a stablecoin, with issuer rules where required.
-- **Tokenized stocks.** Holders keep positions private. Eligibility rules, such as holder jurisdiction, are credentials checked in the proof. Tokenized assets from Robinhood Chain are planned to arrive later ([10](10-connections.md)).
+- **Tokenized stocks.** Holders keep positions private. Eligibility rules, such as holder jurisdiction, are credentials checked in the proof. Tokenized assets from HyperEVM are planned to arrive later ([10](10-connections.md)).
 - **Other real-world assets.** Same pattern, with rules set by the issuer.
 
 Naming an example does not mean any specific asset or issuer is committed to.
@@ -53,7 +53,7 @@ interface AssetDefinition {
 
 - **Rule circuits.** Each rule maps to part of the proof statement. The set of supported rules is to be specified.
 - **Minting and burning.** Issuer actions are public events in amount only where the design requires it. To be specified.
-- **Fees.** In ETH ([12](12-fees.md)).
+- **Fees.** In HYPE ([12](12-fees.md)).
 
 ## Open questions
 

@@ -21,11 +21,11 @@ What may be public is a result such as aggregate volume or a price, if the desig
 
 ## Front-running resistance
 
-Orders are submitted as encrypted commitments with proofs that the trader owns the funds. Validators order and finalize them without reading contents. Since validators cannot see an order, they cannot trade ahead of it. Fairness of ordering is a separate question, see open questions.
+Orders are submitted as encrypted commitments with proofs that the trader owns the funds. Elysium orders and settles them without reading contents. Since the contracts cannot see an order, they cannot trade ahead of it. Fairness of ordering is a separate question, see open questions.
 
 ```mermaid
 flowchart LR
-    T["Trader"] -->|"encrypted order + proof of funds"| V["Validators order blindly"]
+    T["Trader"] -->|"encrypted order + proof of funds"| V["Elysium orders blindly"]
     V --> M["Matching"]
     M --> S["Private settlement to both accounts"]
 ```
@@ -62,12 +62,12 @@ interface PrivateOrder {
 ```
 
 - **Settlement.** Matched trades spend each side's input notes and create output notes in one atomic update covering both accounts.
-- **Fees.** Paid in ETH ([12](12-fees.md)).
+- **Fees.** Paid in HYPE ([12](12-fees.md)).
 
 ## Open questions
 
 - Which matching design to use, or whether to support several.
 - Who is allowed to decrypt or match, and how a committee is chosen and held accountable.
-- Ordering fairness: how to stop validators from reordering encrypted orders to their benefit through timing or metadata.
+- Ordering fairness: how to stop sequencing from reordering encrypted orders to their benefit through timing or metadata.
 - What aggregate data, if any, is published for price discovery.
 - Handling of partial fills without leaking sizes.

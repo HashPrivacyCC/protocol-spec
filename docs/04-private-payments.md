@@ -4,7 +4,7 @@
 
 ## In short
 
-Send ETH and stablecoins without publishing the amount, the sender or the receiver. Receivers get a fresh stealth address for every payment. On top of plain transfers, Murk Privacy is designed to support payment links, batch payouts and merchant checkout, all private by default.
+Send HYPE and stablecoins without publishing the amount, the sender or the receiver. Receivers get a fresh stealth address for every payment. On top of plain transfers, Murk Privacy is designed to support payment links, batch payouts and merchant checkout, all private by default.
 
 ## Payment types
 
@@ -15,14 +15,14 @@ Send ETH and stablecoins without publishing the amount, the sender or the receiv
 
 ```mermaid
 flowchart LR
-    P["Payer account"] -->|"proof + encrypted note"| V["Validators"]
-    V -->|"finalized"| R["Stealth address of receiver"]
+    P["Payer account"] -->|"proof + encrypted note"| V["Contracts on Elysium"]
+    V -->|"settled"| R["Stealth address of receiver"]
     R --> W["Receiver wallet scans and decrypts"]
 ```
 
 ## Assets
 
-ETH is the first asset. Stablecoins arrive through the connections in [10](10-connections.md). Which stablecoins and in what order is to be specified.
+HYPE is the first asset. Stablecoins arrive through the connections in [10](10-connections.md). Which stablecoins and in what order is to be specified.
 
 ## Settlement
 
@@ -45,7 +45,7 @@ interface PaymentRequest {
 
 - **Batch update.** A single proof covers many outputs. The maximum outputs per update is to be specified.
 - **Memos.** Encrypted to the receiver only.
-- **Fees.** Paid in ETH, see [12](12-fees.md).
+- **Fees.** Paid in HYPE, see [12](12-fees.md).
 
 ## Open questions
 

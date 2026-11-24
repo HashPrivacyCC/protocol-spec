@@ -98,7 +98,7 @@ Rules of the tree:
 
 An epoch is a fixed span of Murk Privacy time, counted from zero. The unit and length are to be specified. A calendar-aligned span such as a day is the leading candidate, because users think in tax years and quarters, not in blocks. Each note records the epoch in which it was created, and the proof binds that epoch to a value close to the epoch of finalization so a sender cannot mislabel it.
 
-Epoch keys are derived independently from the branch, not as a hash chain. If they were chained forward, a key for epoch 10 would also open epochs 11 and later, and nothing could be shared safely. With independent epoch keys, sharing epoch 10 gives nothing about epoch 11.
+Epoch keys are derived independently from the branch, not as a chain of hashes. If they were chained forward, a key for epoch 10 would also open epochs 11 and later, and nothing could be shared safely. With independent epoch keys, sharing epoch 10 gives nothing about epoch 11.
 
 To share a range such as a tax year without sending 365 keys, the epochs sit at the leaves of a binary tree of derived seeds. A small set of inner nodes (a few dozen at most for any range) covers exactly the requested range and nothing else. This is the same idea as a tree-based pseudorandom function.
 

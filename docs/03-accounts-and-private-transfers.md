@@ -19,9 +19,9 @@ This is a UTXO-style model, like cash. A transfer consumes inputs and creates ou
 
 ## Account chains
 
-An account is a private identity plus its own ordered chain of updates. Each update spends some notes and creates others, and carries a proof. Validators check the proof and the link to the previous update, then finalize it. Because accounts do not share one global queue, a payment from one account never waits for a payment from another. Updates that touch several accounts, such as a swap, are ordered by the validators. See [01](01-architecture.md).
+An account is a private identity plus its own ordered chain of updates. Each update spends some notes and creates others, and carries a proof. A contract on Elysium checks the proof and the link to the previous update, and Elysium settles it. Because accounts do not share one global queue, a payment from one account never waits for a payment from another. Updates that touch several accounts, such as a swap, are ordered by Elysium. See [01](01-architecture.md).
 
-An account holds notes in any connected asset, so one account covers ETH, stablecoins and other assets that arrive through [10](10-connections.md).
+An account holds notes in any connected asset, so one account covers HYPE, stablecoins and other assets that arrive through [10](10-connections.md).
 
 ## Stealth addresses
 
@@ -96,9 +96,9 @@ For public inputs above, the prover knows private witnesses (input notes, their 
 5. Sum of input values plus `publicValueIn` equals sum of output values plus `publicValueOut`, per asset, with no overflow.
 6. Fee and recipient fields are bound to the proof so they cannot be altered.
 
-### Validator rules
+### Contract rules
 
-Validators apply these rules when they verify an update:
+The verifier contract applies these rules when it checks an update:
 
 - Reject a proof if any nullifier is already in the spent set.
 - Reject a proof if `merkleRoot` is not among recent known roots.
@@ -107,7 +107,7 @@ Validators apply these rules when they verify an update:
 
 ### Proving system
 
-The proving system, the circuit-friendly hash, the tree depth and whether a trusted setup is required are all **to be specified**. Validators run the verifier, wallets run the prover. If a setup ceremony is used, its design and participation rules will be published before any mainnet use. See [09](09-security-and-trust.md).
+The proving system, the circuit-friendly hash, the tree depth and whether a trusted setup is required are all **to be specified**. The verifier runs as a contract on Elysium, wallets run the prover. If a setup ceremony is used, its design and participation rules will be published before any mainnet use. See [09](09-security-and-trust.md).
 
 ### Encrypted note payloads
 
