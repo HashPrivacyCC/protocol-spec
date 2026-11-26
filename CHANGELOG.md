@@ -10,8 +10,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - "Where to start" table in the README that points each kind of reader to the right documents.
 - Research notes in [research/](research/README.md), one per open research issue. Each compares prior art, states tradeoffs and gives a proposed direction that is not final:
-  - [01 Stake and slashing](research/01-stake-and-slashing.md): bonded, beacon-chain and restaked ETH, and which faults to slash. Addresses #1.
-  - [02 Consensus and finality](research/02-consensus-and-finality.md): leader-based, pipelined and DAG-based BFT, and the shared shielded state. Addresses #2.
+  - [01 Stake and slashing](research/01-operator-bonds-and-faults.md): bonded, beacon-chain and restaked ETH, and which faults to slash. Addresses #1.
+  - [02 Consensus and finality](research/02-ordering-and-finality.md): leader-based, pipelined and DAG-based BFT, and the shared shielded state. Addresses #2.
   - [03 Proof system](research/03-proof-system.md): Groth16, PLONK, Halo 2 and STARKs, setup model and a device measurement plan. Addresses #3.
   - [06 Connection verification](research/06-connection-verification.md): event proofs for Ethereum, Base and Robinhood Chain, safety limits and an escape path. Addresses #6.
   - [07 Fees and fee privacy](research/07-fees-and-fee-privacy.md): fee payment patterns and shielded fee payment. Addresses #7.
@@ -40,6 +40,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - FAQ entry on view keys and glossary entry for metadata.
 - Cross reference rule in the style guide.
 - FAQ entries on the anonymity set, mixers and shape classes. Glossary entry for leaf.
+
+### Changed
+
+- Rebranded from Murk Privacy to Murk Privacy, the privacy layer of Elysium. Entries above keep the names that were current when they were written.
+- The design now lives on Elysium, the Kinetiq L2 for the Hyperliquid ecosystem, which settles to HyperEVM and uses HYPE for gas. The own Layer 0, own validator set and ETH staking are removed. Ordering and settlement come from Elysium.
+- Fees are paid in HYPE. There is no native token and no tokenomics.
+- Connections are now HyperEVM, Hyperliquid and Monero. Robinhood Chain, Base and Ethereum are no longer connections, and the proposed swap corridors are Elysium and HyperEVM.
+- Renamed [02](docs/02-settlement-and-verification.md), [research note 01](research/01-operator-bonds-and-faults.md) and [research note 02](research/02-ordering-and-finality.md) to match the new design. Rewrote the connections, fees, roadmap, security and threat model documents, the FAQ, the glossary and the diagrams.
+- MIPs are now Murk Improvement Proposals. Numbering is unchanged.
 
 ## [0.2.0] - 2026-10-21
 
