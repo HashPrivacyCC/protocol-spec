@@ -51,7 +51,7 @@ Suggested reading order: Overview, Architecture, then the pillar you care about,
 | An operator, such as a liquidity provider | [02 Settlement and verification](docs/02-settlement-and-verification.md) | [Research note 01](research/01-operator-bonds-and-faults.md) |
 | A reviewer looking for mistakes | [01 Architecture](docs/01-architecture.md) | [Research notes](research/README.md) and [open MIPs](https://github.com/MurkPrivacy/mips) |
 
-The Monero swap timelock calculator and state machine live in [xmr-swap-model](https://github.com/MurkPrivacy/xmr-swap-model).
+The Monero swap timelock calculator and state machine live in [xmr-swap-model](https://github.com/MurkPrivacy/xmr-swap-model). A reference model of the HyperEVM, Hyperliquid and Elysium connections, with routes and a relayer fast path, lives in [elysium-connections-model](https://github.com/MurkPrivacy/elysium-connections-model).
 
 Concrete changes to the design are proposed in the [MIPs repository](https://github.com/MurkPrivacy/mips): [MIP-2](https://github.com/MurkPrivacy/mips/blob/main/mips/mip-0002.md) on scoped view keys, [MIP-4](https://github.com/MurkPrivacy/mips/blob/main/mips/mip-0004.md) on shielded fee payment and [MIP-6](https://github.com/MurkPrivacy/mips/blob/main/mips/mip-0006.md) on association sets are examples. All are Drafts.
 
