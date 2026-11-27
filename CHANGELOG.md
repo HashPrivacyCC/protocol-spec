@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Link to [elysium-connections-model](https://github.com/MurkPrivacy/elysium-connections-model) from the README and from [10](docs/10-connections.md), a reference model of the HyperEVM, Hyperliquid and Elysium connections.
 - "Where to start" table in the README that points each kind of reader to the right documents.
 - Research notes in [research/](research/README.md), one per open research issue. Each compares prior art, states tradeoffs and gives a proposed direction that is not final:
   - [01 Stake and slashing](research/01-operator-bonds-and-faults.md): bonded, beacon-chain and restaked ETH, and which faults to slash. Addresses #1.

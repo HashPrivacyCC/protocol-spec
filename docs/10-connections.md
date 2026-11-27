@@ -63,6 +63,10 @@ Hyperliquid connects like HyperEVM, through a door that Elysium settles. HYPE fi
 - **Binding.** The destination and fee of every exit are bound to the proof.
 - **Assets.** Each external asset maps to an asset identifier on Murk Privacy ([03](03-accounts-and-private-transfers.md)).
 
+## Reference model
+
+The canonical path, the HyperCore spot transfer leg, shield-on-arrival routes and the relayer fast path are modeled in [elysium-connections-model](https://github.com/MurkPrivacy/elysium-connections-model), a research model with tests. It is not a working bridge, and every delay, fee and limit in it is a placeholder.
+
 ## Open questions
 
 - Event proofs per connected network.
