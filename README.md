@@ -70,7 +70,7 @@ Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md). Se
 ## Links
 
 - Website: https://murkprivacy.xyz
-- X: https://x.com/MurkPrivacy
+- X: https://x.com/MurkPrivacyHL
 - GitHub: https://github.com/MurkPrivacy
 - Brand kit: https://github.com/MurkPrivacy/brand-kit
 
