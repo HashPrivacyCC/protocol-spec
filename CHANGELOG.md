@@ -44,12 +44,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
-- Rebranded from Murk Privacy to Murk Privacy, the privacy layer of Elysium. Entries above keep the names that were current when they were written.
+- Rebranded to Murk Privacy, the privacy layer of Elysium. Entries above keep the names that were current when they were written.
 - The design now lives on Elysium, the Kinetiq L2 for the Hyperliquid ecosystem, which settles to HyperEVM and uses HYPE for gas. The own Layer 0, own validator set and ETH staking are removed. Ordering and settlement come from Elysium.
 - Fees are paid in HYPE. There is no native token and no tokenomics.
 - Connections are now HyperEVM, Hyperliquid and Monero. Robinhood Chain, Base and Ethereum are no longer connections, and the proposed swap corridors are Elysium and HyperEVM.
 - Renamed [02](docs/02-settlement-and-verification.md), [research note 01](research/01-operator-bonds-and-faults.md) and [research note 02](research/02-ordering-and-finality.md) to match the new design. Rewrote the connections, fees, roadmap, security and threat model documents, the FAQ, the glossary and the diagrams.
-- MIPs are now Murk Improvement Proposals. Numbering is unchanged.
+- Design proposals are now called Murk Improvement Proposals (MIPs).
 
 ## [0.2.0] - 2026-10-21
 
@@ -88,4 +88,4 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
-- Repositioned Murk Privacy as the privacy Layer 0: its own network with its own validators, with privacy built into the base layer.
+- Repositioned the protocol as the privacy Layer 0: its own network with its own validators, with privacy built into the base layer.
